@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evenza Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/*  THEME */
+:root{
+--burgundy:#3a060c;
+--black:#050505;
+--black-soft:#111111;
+--vanilla:#F4E3B2;
+--muted:#bfa58a;
+}
+
+/* BODY */
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+color:var(--vanilla);
+
+min-height:100vh;
+display:flex;
+flex-direction:column;
+
+background:
+radial-gradient(circle at 20% 20%, rgba(58,6,12,0.8), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(90,8,16,0.6), transparent 45%),
+linear-gradient(180deg,#050505,#120204,#1f0306);
+}
+
+*{box-sizing:border-box;}
+
+/* NAVBAR */
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(5,5,5,0.9);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(244,227,178,0.08);
+}
+
+.nav-container{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+}
+
+.logo{
+font-family:'Playfair Display';
+font-size:28px;
+}
+
+.menu{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.menu a{
+text-decoration:none;
+color:var(--muted);
+}
+
+/*  LAYOUT  */
+
+.register-wrapper{
+flex:1;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:120px 40px 60px;
+gap:80px; /* balanced spacing */
+max-width:1200px;
+margin:auto;
+}
+
+/* LEFT SIDE */
+
+.register-left{
+flex:1;
+max-width:520px;
+position:relative;
+}
+
+/* glow */
+.register-left::before{
+content:"";
+position:absolute;
+width:320px;
+height:320px;
+background:#5a0810;
+filter:blur(140px);
+top:-60px;
+left:-60px;
+opacity:0.35;
+z-index:-1;
+}
+
+.register-left h1{
+font-family:'Playfair Display';
+font-size:52px;
+line-height:1.2;
+margin-bottom:20px;
+}
+
+.highlight{
+background:linear-gradient(90deg,#f4e3b2,#bfa58a);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.register-left p{
+color:var(--muted);
+font-size:16px;
+line-height:1.7;
+margin-bottom:25px;
+}
+
+/* TAGS */
+.tags{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.tag{
+background:rgba(255,255,255,0.05);
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+border:1px solid rgba(244,227,178,0.08);
+}
+
+/* FEATURES */
+.features{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.feature{
+display:flex;
+align-items:center;
+gap:12px;
+
+background:rgba(255,255,255,0.03);
+padding:14px 16px;
+border-radius:12px;
+
+border:1px solid rgba(244,227,178,0.05);
+transition:0.3s;
+}
+
+.feature:hover{
+transform:translateX(6px);
+border-color:rgba(244,227,178,0.2);
+}
+
+/*  RIGHT CARD  */
+
+.register-card{
+flex:1;
+max-width:440px;
+
+background:linear-gradient(145deg,#111,#0a0a0a);
+padding:50px 45px;
+
+border-radius:22px;
+
+border:1px solid rgba(244,227,178,0.05);
+
+box-shadow:
+0 30px 80px rgba(0,0,0,0.95),
+0 0 80px rgba(58,6,12,0.35);
+}
+
+.register-card h2{
+text-align:center;
+margin-bottom:30px;
+font-family:'Playfair Display';
+font-size:32px;
+}
+
+/* INPUT */
+.register-card input,
+.register-card select{
+width:100%;
+padding:16px;
+margin-bottom:18px;
+
+border-radius:12px;
+border:1px solid rgba(244,227,178,0.08);
+
+background:#0a0a0a;
+color:var(--vanilla);
+font-size:15.5px;
+}
+
+.register-card input:focus,
+.register-card select:focus{
+outline:none;
+border-color:var(--burgundy);
+box-shadow:0 0 12px rgba(58,6,12,0.4);
+}
+
+/* BUTTON */
+.register-btn{
+width:100%;
+padding:16px;
+
+border:none;
+border-radius:12px;
+
+background:linear-gradient(135deg,#5a0810,#3a060c);
+color:var(--vanilla);
+
+font-weight:600;
+font-size:15px;
+
+cursor:pointer;
+transition:0.3s;
+}
+
+.register-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 40px rgba(58,6,12,0.6);
+}
+
+/* MESSAGE */
+#message{
+text-align:center;
+margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+background:#000;
+padding:20px;
+text-align:center;
+color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+.register-wrapper{
+flex-direction:column;
+text-align:center;
+}
+
+.register-left h1{
+font-size:36px;
+}
+
+.register-card{
+width:100%;
+max-width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="nav-container">
+<div class="logo">Evenza</div>
+<ul class="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="event.html">Events</a></li>
+<li><a href="login.html">Login</a></li>
+</ul>
+</div>
+</nav>
+
+<div class="register-wrapper">
+
+<!-- LEFT -->
+<div class="register-left">
+
+<h1>
+Join the <span class="highlight">next wave</span>  
+of campus events
+</h1>
+
+<p>
+From tech fests to cultural nights, Evenza is where your college life comes alive.
+Create, explore, and be part of something unforgettable.
+</p>
+
+<div class="tags">
+<div class="tag">Cultural</div>
+<div class="tag">Tech</div>
+<div class="tag">Competitions</div>
+<div class="tag">Fests</div>
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="register-card">
+
+<h2>Create Account</h2>
+
+<form onsubmit="registerUser(); return false;">
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+
+<select id="role">
+<option value="student">Student</option>
+</select>
+
+<button class="register-btn" type="submit">Register</button>
+
+<p id="message"></p>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Evenza</p>
+</footer>
+
+<script>
+function registerUser(){
+
+var name=document.getElementById("name").value;
+var email=document.getElementById("email").value;
+var password=document.getElementById("password").value;
+var role=document.getElementById("role").value;
+var message=document.getElementById("message");
+
+fetch("http://localhost:5000/register",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({name,email,password,role})
+})
+.then(res => res.json())
+.then(data=>{
+if(data.message==="User already exists"){
+message.style.color="red";
+message.innerText="User already exists!";
+return;
+}
+
+message.style.color="lightgreen";
+message.innerText="Registration successful!";
+
+setTimeout(()=>{
+window.location.href="login.html";
+},1200);
+})
+.catch(()=>{
+message.style.color="red";
+message.innerText="Registration failed!";
+});
+}
+</script>
+
+</body>
+</html>
